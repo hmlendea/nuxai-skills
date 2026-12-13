@@ -5,7 +5,9 @@ applyTo: "**/*Tests.{cs,csproj},**/*.{Tests,ArchitectureTests,IntegrationTests,U
 ## C#
 
 ### Naming Conventions
-- Test classes: Subject + `Tests` (`AccountServiceTests`).
+- Test classes: one explicit production subject, API resource, or cross-cutting contract + `Tests` (`AccountServiceTests`, `CountriesApiTests`).
+- Generic catch-all test class names such as `AdditionalApiTests`, `ExtraTests`, `MiscellaneousTests`, or `CommonApiTests` are forbidden.
+- Place tests in the narrowest existing subject fixture; create a new fixture only for a named subject that has no suitable fixture.
 
 ### Projects
 - Never add `InternalsVisibleTo` or other production-project changes solely for tests.

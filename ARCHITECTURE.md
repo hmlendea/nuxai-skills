@@ -75,7 +75,7 @@ end
 
 The principal architecture boundaries are:
 - **Instruction Files:** Content-scoped guidance activated by `applyTo` globs; no runtime execution.
-- **Skills:** Self-contained procedures with concise descriptions for discovery; full procedures load on demand.
+- **Skills:** Self-contained procedures with concise descriptions for discovery; full procedures load on demand. The `reverse-engineering` skill covers evidence-led investigation of shipped artefacts without registering analysis engines or runtime providers.
 - **Agents:** Opt-in execution modes with defined tool restrictions and reporting styles.
 - **Hooks:** Runtime scripts that enforce instruction gating before model invocation.
 

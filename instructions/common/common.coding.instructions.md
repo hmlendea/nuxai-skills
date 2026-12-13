@@ -40,5 +40,6 @@ applyTo: "**/*.{c,cpp,cs,h,java,js,jsx,ms,msa,py,sh,ts,tsx}"
 - Changed code: when tests exist, add or revise tests for every affected behaviour. Every defect correction requires a regression test.
 - Cover observable contracts and relevant success/failure paths, branches, boundaries, input classes, interactions, and side effects. Assert complete results and prohibited-side-effect absence.
 - Tests must be distinct, deterministic, and isolated. Parameterise only identical behaviour. Aim for complete affected branch coverage; justify omissions.
+- Test fixtures must be named after one explicit production subject, API resource, or cross-cutting contract and end in `Tests`; never use generic catch-all names such as `AdditionalApiTests`, `ExtraTests`, `MiscellaneousTests`, or `CommonApiTests`.
 - Use the `test-design` skill for detailed case derivation.
 - Use the `test-values` skill for test data in any language or technology; prefer its values over inventing new ones.

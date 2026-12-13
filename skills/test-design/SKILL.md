@@ -16,6 +16,12 @@ Design tests from observable contracts, domain invariants, changed lines and rea
 - CI runners may not provide a TTY, console buffer geometry, cursor position, redirectable stdin/stdout or fixed `ConsoleColor` values after redirection. Guard assertions (`Console.BufferWidth > 0 && Console.BufferHeight > 0`, `!Console.IsInput/OutputRedirected`) or assert parity with the equivalent `System.Console` call on interactive and headless hosts. Never pass presumed fixed console dimensions as arguments to console APIs.
 - Isolate tests and ensure deterministic results. Control time, randomness, locale, environment, scheduling and external dependencies. Unit tests use no real networks or delays; integration and end-to-end tests may exercise authorised, isolated services when the transport or integration is the contract. Prohibit uncontrolled external dependencies, ordering dependencies and residual state.
 
+## Name And Place Tests
+
+- Name each fixture after one production subject, API resource, or explicit cross-cutting contract, followed by `Tests`.
+- Put a test in the narrowest existing fixture that owns its subject. Split mixed-resource fixtures rather than creating catch-all names such as `AdditionalApiTests`, `ExtraTests`, `MiscellaneousTests`, or `CommonApiTests`.
+- Name a new fixture for the contract it covers, never for the fact that cases are new, supplementary, expanded, or miscellaneous.
+
 ## Select The Test Boundary
 
 - Select the least expensive test that exercises the responsible production contract: unit tests for isolated computation, API tests for transport and persistence, browser component tests for local interactions, and end-to-end tests for critical integrated journeys.

@@ -63,7 +63,8 @@ A curated collection of instruction files and skills that encode reusable coding
 - Provides a Codex `AGENTS.md` entry point for selecting relevant files from the shared instruction library.
 - Provides the opt-in **Token Saver** (restricted tools, terse reporting) and **LiteLLM** (pre-execution instruction gating, semantic audits) agents.
 - Provides game-modding conventions for MethodScript, Imperator: Rome, Stellaris, Crusader Kings II and III, Civilization IV, V, VI, and Beyond Earth, Victoria 3, Europa Universalis V, Old World, and Total War: Rome Remastered.
-- Provides on-demand procedures for context, implementation planning, research, review, migration, profiling, localisation, memory, documentation, release, and workflow automation.
+- Provides on-demand procedures for context, implementation planning, research, review, migration, profiling, localisation, memory, documentation, release, reverse engineering, and workflow automation.
+- Provides [Reverse Engineering](skills/reverse-engineering/SKILL.md) for evidence-led investigation of shipped artefacts, runtime behaviour, binaries, packages, captures, and firmware.
 - Turns agreed requirements into [specifications and dependent tickets](skills/implementation-planning/references/requirements-and-tickets.md). Separate on-demand skills cover [issue triage](skills/issue-triage/SKILL.md), [software module design](skills/module-design/SKILL.md) and [technical explanations](skills/technical-explanation/SKILL.md). Skill-authoring rules reside in [the skill authoring instructions](instructions/common/common.skills.instructions.md), while context-cost guidance resides in [instruction-budget audit](skills/instruction-budget-audit/SKILL.md).
 - Maps business terms and invariants with [domain modelling](skills/domain-modelling/SKILL.md), specifies storage and replay guarantees with [data system design](skills/data-system-design/SKILL.md), and assesses dependency failures with [service resilience](skills/service-resilience/SKILL.md). Use [refactoring](skills/refactoring/SKILL.md) to restructure code while preserving observable results.
 - Extends engineering guidance with [MCP tool design](skills/module-design/references/mcp-tool-design.md), [technical debt assessment](skills/refactoring/SKILL.md), [incident review](skills/failure-triage/references/service-incident-review.md) and [launch readiness and release notes](skills/release-verification/references/launch-readiness.md).
@@ -312,6 +313,7 @@ The provenance records identify external concepts, their responsible procedures 
 | [Awesome Agent Skills Integration](docs/provenance/awesome-agent-skills.md) | Catalogue coverage, procedure placement and exclusions. |
 | [Better Design Integration](docs/provenance/better-design.md) | Interface design concept placement and adaptation decisions. |
 | [Game Development Catalogue Integration](docs/provenance/game-development.md) | Engine and discipline coverage, responsible procedures and exclusions. |
+| [Reverse Engineering Skill Integration](docs/provenance/reverse-engineering.md) | Evidence-led artefact investigation concepts, placement and exclusions. |
 
 ## 🤝 Contributing
 
