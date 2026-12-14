@@ -13,12 +13,13 @@ Use the [coding instructions](../../instructions/common/common.coding.instructio
 
 A credential source is tainted from the moment it is read: any value or error from `std::env::var`, a secret store, a credential file, or an authentication API must never reach a log, panic, or assertion sink.
 
-1. Never interpolate a tainted value, its error, or a struct containing it into `eprintln!`/`println!`, `log`/`tracing` macros, `panic!`, `assert!`/`assert_eq!` messages, `expect`/`unwrap` messages, or a logged `String` error. Log a static, credential-free message and handle the error with `match`/`if let` without carrying the lookup error's own text.
-2. Never derive `Debug` on a secret-bearing type; implement `Debug` manually with a redacted field such as `.map(|_| "<redacted>")`, and add a test that the formatted output omits the secret value.
+1. Never interpolate a tainted value, its error, or a struct containing it into any message — `eprintln!`/`println!`, `log`/`tracing` macros, `panic!`, `assert!`/`assert_eq!` messages, `expect`/`unwrap` messages, or a logged `String` error. Any formatting of the derived signal into a message is a sink (`{error}`, `{joined}`, `{debug}`, `"{spec:?}"`, a formatted `expect_err` result), even when guarded by a boolean check. Log a static, credential-free message and handle the error with `match`/`if let` without carrying the lookup error's own text.
+2. Never derive `Debug` on a secret-bearing type; implement `Debug` manually with a redacted field such as `.map(|_| "<redacted>")`, and add a test that the formatted output omits the secret value. Never format the whole secret-bearing value with `{x:?}` without that redaction in place.
+3. In tests, assert on booleans with no formatted payload: `assert!(err.contains(NAME))` is acceptable, `assert!(..., "{error}")` and `assert_eq!` on the secret value are not.
 
 ## Rule Catalogue
 
-The `references/rules-*.md` files contain one directive per Rust quality and reliability rule (80 rules); the [security instructions](../../instructions/rust/rust.security.instructions.md) contain the Rust security conventions and define no security rules (0 rules). Load every reference whose topic the change touches, and the security instructions for any security-relevant change.
+The `references/rules-*.md` files contain one directive per Rust quality and reliability rule (81 rules); the [security instructions](../../instructions/rust/rust.security.instructions.md) contain the Rust security conventions and define no security rules (0 rules). Load every reference whose topic the change touches, and the security instructions for any security-relevant change.
 
 - Precedence: explicit local instructions and required external contracts prevail over a catalogue directive. Report each conflict instead of silently selecting a policy.
 - Markers: **Local precedence** records a local deviation.
@@ -46,4 +47,4 @@ The `references/rules-*.md` files contain one directive per Rust quality and rel
 - Review every applicable section and rule reference, not just the reported diagnostic.
 - Execute existing focused `cargo check`, `cargo clippy`, `cargo test`, analyser, and regression checks for the changed code; retain Cognitive Complexity <= 15 and parameter counts <= 7.
 - Verify trait consistency, arithmetic overflow, unsafe code soundness, and I/O completeness where affected. Report unexecuted checks and unresolved diagnostics; do not present static inspection as runtime verification.
-- Verify the credential flow: no sink consumes a tainted value, and every secret-bearing `Debug` is manually redacted and covered by a test.
+- Verify the credential flow: grep for `eprintln!`, `panic!`, any `assert*` with a `{}`/`{error}`/`{joined}`/`{debug}`/`{x:?}` placeholder, and `expect(`/`unwrap(`/`expect_err(` on credential results; confirm no sink consumes a tainted value, and every secret-bearing `Debug` is manually redacted and covered by a test.
