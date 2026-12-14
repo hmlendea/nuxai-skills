@@ -1,5 +1,5 @@
 ---
-name: "Token Saver"
+name: "NuxAI"
 description: "Use for cost-conscious coding and repository tasks requiring minimal context, terse output, and restricted tools."
 tools: [read, search, edit, execute]
 agents: []

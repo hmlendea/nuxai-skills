@@ -61,7 +61,7 @@ A curated collection of instruction files and skills that encode reusable coding
 - Resolves paths and addresses from the agent home `Locations.md` registry before searching or inferring them.
 - Shares progress, decisions, context, data, and utilities across sessions through a Git-excluded local work directory that no tracked artefact mentions, governed by the `work-directory` skill.
 - Provides a Codex `AGENTS.md` entry point for selecting relevant files from the shared instruction library.
-- Provides the opt-in **Token Saver** (restricted tools, terse reporting) agent.
+- Provides the opt-in **NuxAI** (restricted tools, terse reporting) agent.
 - Provides game-modding conventions for MethodScript, Imperator: Rome, Stellaris, Crusader Kings II and III, Civilization IV, V, VI, and Beyond Earth, Victoria 3, Europa Universalis V, Old World, and Total War: Rome Remastered.
 - Provides on-demand procedures for context, implementation planning, research, review, migration, profiling, localisation, memory, documentation, release, reverse engineering, and workflow automation.
 - Provides [Reverse Engineering](skills/reverse-engineering/SKILL.md) for evidence-led investigation of shipped artefacts, runtime behaviour, binaries, packages, captures, and firmware.
@@ -91,7 +91,7 @@ Update the README
 
 The README rules inspect repository evidence, select applicable template sections, and revise the existing `README.md` in place.
 
-For cost-sensitive coding work, select **Token Saver** from the agent picker. It limits operations to reading, searching, editing, and terminal execution; it neither delegates to subagents nor permits implicit model invocation.
+For cost-sensitive coding work, select **NuxAI** from the agent picker. It limits operations to reading, searching, editing, and terminal execution; it neither delegates to subagents nor permits implicit model invocation.
 
 Skill descriptions remain available for discovery, while full skill procedures load only for relevant tasks.
 
@@ -141,7 +141,7 @@ The [security instructions](instructions/common/common.security.instructions.md)
 
 Every skill file resides under `skills/<name>/SKILL.md` and begins with YAML frontmatter whose `name` equals the directory name and whose single-line double-quoted `description` is at most 1024 characters, the host's hard load limit.
 
-Custom agents reside under [agents/](agents/). Token Saver is opt-in and does not pin a model; select the desired model and reasoning effort prior to starting a session.
+Custom agents reside under [agents/](agents/). NuxAI is opt-in and does not pin a model; select the desired model and reasoning effort prior to starting a session.
 
 Skills reside under `skills/`. Their concise descriptions support task-based discovery; complete procedures load on demand. Each skill is self-contained: it holds its procedure, and where relevant its templates, rules, fidelity contract, validators, and references.
 
