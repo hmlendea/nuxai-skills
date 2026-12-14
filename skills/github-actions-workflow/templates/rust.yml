@@ -1,0 +1,55 @@
+name: Rust
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    # Only include this step if the repository declares a Rust version in rust-toolchain.toml. Otherwise, remove it.
+    - name: Determine the Rust version
+      id: rust-toolchain
+      run: |
+        CHANNEL="$(sed -n 's|.*channel = "\(.*\)".*|\1|p' rust-toolchain.toml | head -n 1)"
+
+        if [[ -z "${CHANNEL}" ]]; then
+          echo 'ERROR: Could not determine the Rust toolchain channel from rust-toolchain.toml.' >&2
+          exit 1
+        fi
+
+        echo "channel=${CHANNEL}" >> "$GITHUB_OUTPUT"
+
+    # Only include this step if the repository declares a Rust version in rust-toolchain.toml. Otherwise, remove it.
+    - name: Setup Rust
+      uses: actions-rust-lang/setup-rust-toolchain@v1
+      with:
+        toolchain: ${{ steps.rust-toolchain.outputs.channel }}
+
+    # Only include this step if the repository does not declare a Rust version in rust-toolchain.toml. Otherwise, remove it.
+    - name: Setup Rust
+      uses: actions-rust-lang/setup-rust-toolchain@v1
+      with:
+        toolchain: stable
+
+    - name: Format
+      run: cargo fmt --check
+
+    - name: Lint
+      run: cargo clippy --all-targets -- -D warnings
+
+    - name: Build
+      run: cargo build --release
+
+    - name: Test
+      run: cargo test

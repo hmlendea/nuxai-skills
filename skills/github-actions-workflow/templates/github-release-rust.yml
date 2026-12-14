@@ -1,0 +1,80 @@
+name: GitHub Release
+
+on:
+  release:
+    types: [ published ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - target: [[BINARY_TARGET_1]]
+            arch: [[RELEASE_ASSET_ARCH_1]]
+          - target: [[BINARY_TARGET_2]]
+            arch: [[RELEASE_ASSET_ARCH_2]]
+
+    steps:
+    - name: Check out the repository
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    # Only include this step if the repository declares a Rust version in rust-toolchain.toml. Otherwise, remove it.
+    - name: Determine the Rust version
+      id: rust-toolchain
+      run: |
+        CHANNEL="$(sed -n 's|.*channel = "\(.*\)".*|\1|p' rust-toolchain.toml | head -n 1)"
+
+        if [[ -z "${CHANNEL}" ]]; then
+          echo 'ERROR: Could not determine the Rust toolchain channel from rust-toolchain.toml.' >&2
+          exit 1
+        fi
+
+        echo "channel=${CHANNEL}" >> "$GITHUB_OUTPUT"
+
+    # Only include this step if the repository declares a Rust version in rust-toolchain.toml. Otherwise, remove it.
+    - name: Setup Rust
+      uses: actions-rust-lang/setup-rust-toolchain@v1
+      with:
+        toolchain: ${{ steps.rust-toolchain.outputs.channel }}
+
+    # Only include this step if the repository does not declare a Rust version in rust-toolchain.toml. Otherwise, remove it.
+    - name: Setup Rust
+      uses: actions-rust-lang/setup-rust-toolchain@v1
+      with:
+        toolchain: stable
+
+    - name: Extract the version from the GitHub tag
+      id: version
+      run: |
+        VERSION="${{ github.event.release.tag_name }}"
+        VERSION="${VERSION#v}"
+        echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+    - name: Install cross
+      run: cargo install cross --locked
+
+    - name: Build the release artefacts
+      run: cross build --release --target ${{ matrix.target }}
+
+    - name: Package the release artefact
+      id: package
+      run: |
+        ASSET_NAME="[[RELEASE_ASSET_NAME]]_${{ steps.version.outputs.version }}_${{ matrix.arch }}.tar.gz"
+
+        tar -czf "${ASSET_NAME}" "target/${{ matrix.target }}/release/[[RELEASE_ASSET_BINARY]]"
+
+        echo "asset_name=${ASSET_NAME}" >> "$GITHUB_OUTPUT"
+
+    - name: Publish the release assets
+      uses: softprops/action-gh-release@v2
+      with:
+        files: ${{ steps.package.outputs.asset_name }}
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
