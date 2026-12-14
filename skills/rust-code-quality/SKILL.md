@@ -9,9 +9,16 @@ Apply each relevant section prior to editing and verify it prior to completion. 
 
 Use the [coding instructions](../../instructions/common/common.coding.instructions.md), [naming instructions](../../instructions/common/common.naming.instructions.md), and [error-handling instructions](../../instructions/common/common.error-handling.instructions.md) for universal conventions and compatibility precedence, and the Rust [security instructions](../../instructions/rust/rust.security.instructions.md) for Rust security conventions. Load them if absent from context. Required external contracts and supported stable syntax take precedence; report exceptions rather than silently weakening a rule.
 
+### Credential Flow
+
+A credential source is tainted from the moment it is read: any value or error from `std::env::var`, a secret store, a credential file, or an authentication API must never reach a log, panic, or assertion sink.
+
+1. Never interpolate a tainted value, its error, or a struct containing it into `eprintln!`/`println!`, `log`/`tracing` macros, `panic!`, `assert!`/`assert_eq!` messages, `expect`/`unwrap` messages, or a logged `String` error. Log a static, credential-free message and handle the error with `match`/`if let` without carrying the lookup error's own text.
+2. Never derive `Debug` on a secret-bearing type; implement `Debug` manually with a redacted field such as `.map(|_| "<redacted>")`, and add a test that the formatted output omits the secret value.
+
 ## Rule Catalogue
 
-The `references/rules-*.md` files contain one directive per Rust quality and reliability rule (78 rules); the [security instructions](../../instructions/rust/rust.security.instructions.md) contain the Rust security conventions and define no security rules (0 rules). Load every reference whose topic the change touches, and the security instructions for any security-relevant change.
+The `references/rules-*.md` files contain one directive per Rust quality and reliability rule (80 rules); the [security instructions](../../instructions/rust/rust.security.instructions.md) contain the Rust security conventions and define no security rules (0 rules). Load every reference whose topic the change touches, and the security instructions for any security-relevant change.
 
 - Precedence: explicit local instructions and required external contracts prevail over a catalogue directive. Report each conflict instead of silently selecting a policy.
 - Markers: **Local precedence** records a local deviation.
@@ -26,7 +33,7 @@ The `references/rules-*.md` files contain one directive per Rust quality and rel
 | --- | --- |
 | Wildcard imports, lint attributes on `use` and `extern crate` items, superfluous semicolons, invisible Unicode characters, abbreviated field initialisation, array element commas | [rules-naming-and-layout.md](references/rules-naming-and-layout.md) |
 | Ineffective expressions, immediately returned bindings, self-assignment, single-iteration loops, invariable `while` conditions, floating-point counters, identical operands, repeated conditions, gratuitous boolean terms, `match` arm case, swaps, invariably panicking `unwrap()`, Cognitive Complexity | [rules-control-structures.md](references/rules-control-structures.md) |
-| Accessors and mutators, `PartialOrd` and `Ord`, `PartialEq` and `Hash`, `Borrow` implementations, recursive formatting traits, inherent `to_string`, `#[inline]` on trait declarations, unit values, `#[repr]` discriminants | [rules-types-and-traits.md](references/rules-types-and-traits.md) |
+| Accessors and mutators, `PartialOrd` and `Ord`, `PartialEq` and `Hash`, `Borrow` implementations, recursive formatting traits, inherent `to_string`, `#[inline]` on trait declarations, unit values, `#[repr]` discriminants, secret-bearing `Debug` redaction | [rules-types-and-traits.md](references/rules-types-and-traits.md) |
 | Parameter counts, pointer parameters and `unsafe fn`, `&mut` returns from immutable references | [rules-functions-and-parameters.md](references/rules-functions-and-parameters.md) |
 | `String::to_string`, regular expressions, mathematical constants, redundant casts, literal suffixes, `splitn`, modulo by one, erasing operations, overflow and underflow checks, bit masks, predetermined, redundant, and contradictory comparisons, clamping | [rules-strings-and-numbers.md](references/rules-strings-and-numbers.md) |
 | `vec!` initialisation, `clear()` versus `resize`, constant indexes, reversed intervals, `next()` in `for` loops, `skip(0)`, `step_by(0)`, infinite iterators, sort key closures | [rules-collections-and-iterators.md](references/rules-collections-and-iterators.md) |
@@ -39,3 +46,4 @@ The `references/rules-*.md` files contain one directive per Rust quality and rel
 - Review every applicable section and rule reference, not just the reported diagnostic.
 - Execute existing focused `cargo check`, `cargo clippy`, `cargo test`, analyser, and regression checks for the changed code; retain Cognitive Complexity <= 15 and parameter counts <= 7.
 - Verify trait consistency, arithmetic overflow, unsafe code soundness, and I/O completeness where affected. Report unexecuted checks and unresolved diagnostics; do not present static inspection as runtime verification.
+- Verify the credential flow: no sink consumes a tainted value, and every secret-bearing `Debug` is manually redacted and covered by a test.
