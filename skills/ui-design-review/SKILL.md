@@ -30,7 +30,7 @@ Proceed in priority order. Consult the [full rule set](references/quick-referenc
 | 5 | Layout and responsiveness | High | Mobile-first breakpoints, viewport declaration, no horizontal scroll | Fixed pixel containers, disabled zoom, horizontal scroll |
 | 6 | Typography and colour | Medium | 16 px base, 1.5 line height, semantic colour tokens | Body text below 12 px, grey on grey, raw hex values in components |
 | 7 | Animation | Medium | Purposeful, interruptible motion with a reduced-motion alternative | Blocking input, gratuitous movement, uniform timing |
-| 8 | Forms and feedback | Medium | Visible labels, errors adjacent to the field, helper text, progressive disclosure | Placeholder-only labels, errors only at the top, overwhelming upfront |
+| 8 | Forms and feedback | Medium | Visible labels, errors adjacent to the field, helper text, progressive disclosure, credential fields obfuscated to a fixed bullet count with an eye-icon reveal toggle | Placeholder-only labels, errors only at the top, overwhelming upfront, length-proportional credential masks, credential fields without a reveal toggle |
 | 9 | Navigation | High | Predictable back behaviour, five or fewer bottom destinations, deep linking | Overloaded navigation, broken back behaviour, no deep links |
 | 10 | Charts and data | Low | Legends, tooltips, accessible colour | Colour as the sole carrier of meaning |
 

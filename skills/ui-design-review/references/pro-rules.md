@@ -117,5 +117,6 @@ Verify every item before delivering application interface code. Begin with the p
 - [ ] Sticky UI and overlays do not obscure keyboard focus.
 - [ ] Dragging and swipe-only interactions have button or keyboard alternatives.
 - [ ] Authentication allows password managers and paste, with a non-cognitive alternative.
+- [ ] Credential fields render twelve bullets regardless of value length and expose an eye-icon show and hide toggle that returns to the obfuscated state on blur or navigation.
 - [ ] Auto-rotating content has pause or stop controls and stops on focus or reduced motion.
 - [ ] Failed forms retain inline field errors, and multi-error forms focus a linked error summary after submission.

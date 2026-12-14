@@ -142,6 +142,14 @@ function inPageChecks() {
   }
   if (lowContrast > 0) push('medium', 'contrast', `~${lowContrast}/${textEls.length} sampled text nodes below WCAG AA contrast (approximate).`);
 
+  // 9. Credential field reveal toggle
+  const pwFields = [...document.querySelectorAll('input[type=password]')].filter((el) => el.offsetParent !== null);
+  const noToggle = pwFields.filter((el) => {
+    const scope = el.closest('form,fieldset,div') || el.parentElement;
+    return !scope || !scope.querySelector('button,[role=button],label[for],[type=checkbox],[aria-pressed]');
+  });
+  if (noToggle.length) push('medium', 'password-toggle', `${noToggle.length} visible password field(s) have no adjacent show/hide toggle.`);
+
   return findings;
 }
 

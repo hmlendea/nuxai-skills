@@ -24,6 +24,16 @@ For an isolated correction, record the affected interaction, preserved contract 
 - Verify unsupported type, excessive size, multiple files, cancellation and retry with synthetic files. Confirm that pointer movement between child elements does not cause flicker and an off-target file drop does not navigate away or lose input. Scope event processing to the relevant interface and preserve unrelated drop operations.
 - For user-controlled order, provide an operable non-drag single-pointer alternative and keyboard operation. Do not introduce manual reordering where order is computed. Preserve focus and communicate the resulting position.
 
+## Handle Credential Fields
+
+Consult this section for any password, passphrase, PIN, recovery-code, token or one-time-code field.
+
+- Render an obfuscated credential as a fixed run of bullet characters, twelve unless the design system specifies another count, never one bullet per stored character. A length-proportional mask discloses the value length through rendered width. Keep the width equal in the obfuscated and revealed states so revealing does not shift layout.
+- Provide a show and hide toggle as an icon button with an accessible name and a programmatic pressed or checked state, inside or adjacent to the field, reachable by keyboard. Use an eye glyph to reveal and a struck-through eye to conceal, drawn from the same vector icon set as the rest of the interface.
+- Default to the obfuscated state on every render. Never persist a revealed state across navigation, re-render, list virtualisation or session restoration, and reveal at most the field being edited.
+- Toggle without submitting, clearing, reformatting or losing caret or selection, and preserve the entered value across the toggle. Keep the field compatible with password managers, paste and autofill: reveal is a visual state only and never changes the transmitted value, the stored value or any log entry.
+- Verify reveal, conceal, autofill, paste, keyboard-only toggling and the restored obfuscated default after a route change or reload.
+
 ## Treat Motion As A Component State
 
 - Give input an immediate visible response without delaying activation. Use the design system's press, focus and progress treatment. Use motion for causality, orientation, a change in value or another named purpose; an instant state change is appropriate when motion contributes nothing.

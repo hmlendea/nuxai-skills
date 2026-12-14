@@ -172,7 +172,8 @@ Load this file for a UI review or audit pass, or when a category needs detail be
 - `progressive-disclosure` — Reveal complex options progressively (Apple HIG).
 - `inline-validation` — Validate on blur, not on every keystroke (Material Design).
 - `input-type-keyboard` — Use semantic input types so mobile shows the correct keyboard.
-- `password-toggle` — Provide a show and hide toggle for password fields (Material Design).
+- `password-obfuscation` — Render an obfuscated credential as a fixed run of bullet characters, twelve unless the design system specifies another count, never one bullet per stored character, so the rendered width does not disclose the value length. Reserve the same width in the revealed state.
+- `password-toggle` — Provide a show and hide toggle for credential fields (Material Design). Use an eye icon button with an accessible name and a programmatic pressed state, keyboard operable, applying to one field at a time, preserving focus and caret, never submitting or clearing the value, and returning to the obfuscated state on blur, re-render or navigation.
 - `autofill-support` — Use `autocomplete` and `textContentType` so the system can fill values.
 - `undo-support` — Allow undo for destructive or bulk actions (Apple HIG).
 - `success-feedback` — Confirm completed actions with brief visual feedback (Material Design).
