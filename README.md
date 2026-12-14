@@ -56,12 +56,12 @@ A curated collection of instruction files and skills that encode reusable coding
 - Provides [Playwright Testing](skills/playwright-testing/SKILL.md) for browser, component and API regression checks, with browser exploration, Cypress and Selenium migration, and CI selection procedures. [Test Design](skills/test-design/SKILL.md), [Browser Diagnostics](skills/failure-triage/references/playwright.md) and [Browser Test Handoff](skills/qa-acceptance/references/browser-test-handoff.md) cover case selection, trace analysis and manual case conversion.
 - Observes a pull request to merge readiness through the `pr-babysit` skill, verifying each finding before correction.
 - Verifies a release after publication or deployment through the `release-verification` skill, per surface and with explicit coverage gaps.
-- Verifies its own content in continuous integration by executing the instruction-gate hook tests, validating every governed GitHub document against its template, and parsing every workflow file.
+- Verifies its own content in continuous integration by validating every governed GitHub document against its template and parsing every workflow file.
 - Uses narrowly scoped `applyTo` globs and semantic descriptions so Copilot receives relevant guidance for each file, except for the always-on safeguards and the language instructions, which deliberately apply to every file.
 - Resolves paths and addresses from the agent home `Locations.md` registry before searching or inferring them.
 - Shares progress, decisions, context, data, and utilities across sessions through a Git-excluded local work directory that no tracked artefact mentions, governed by the `work-directory` skill.
 - Provides a Codex `AGENTS.md` entry point for selecting relevant files from the shared instruction library.
-- Provides the opt-in **Token Saver** (restricted tools, terse reporting) and **LiteLLM** (pre-execution instruction gating, semantic audits) agents.
+- Provides the opt-in **Token Saver** (restricted tools, terse reporting) agent.
 - Provides game-modding conventions for MethodScript, Imperator: Rome, Stellaris, Crusader Kings II and III, Civilization IV, V, VI, and Beyond Earth, Victoria 3, Europa Universalis V, Old World, and Total War: Rome Remastered.
 - Provides on-demand procedures for context, implementation planning, research, review, migration, profiling, localisation, memory, documentation, release, reverse engineering, and workflow automation.
 - Provides [Reverse Engineering](skills/reverse-engineering/SKILL.md) for evidence-led investigation of shipped artefacts, runtime behaviour, binaries, packages, captures, and firmware.
@@ -92,8 +92,6 @@ Update the README
 The README rules inspect repository evidence, select applicable template sections, and revise the existing `README.md` in place.
 
 For cost-sensitive coding work, select **Token Saver** from the agent picker. It limits operations to reading, searching, editing, and terminal execution; it neither delegates to subagents nor permits implicit model invocation.
-
-For instruction-compliance audits, select **LiteLLM**. The [agent definition](agents/litellm.agent.md) keeps default tools and the selected model, reads applicable instructions and skills in full, and adds pre-action, post-action, and final semantic audits. The local agent hook injects path-scoped common, language, and detected programming-language instructions at session start; complete semantic applicability remains an agent audit requirement.
 
 Skill descriptions remain available for discovery, while full skill procedures load only for relevant tasks.
 
@@ -143,7 +141,7 @@ The [security instructions](instructions/common/common.security.instructions.md)
 
 Every skill file resides under `skills/<name>/SKILL.md` and begins with YAML frontmatter whose `name` equals the directory name and whose single-line double-quoted `description` is at most 1024 characters, the host's hard load limit.
 
-Custom agents reside under [agents/](agents/). Token Saver and LiteLLM are opt-in and do not pin a model; select the desired model and reasoning effort prior to starting a session.
+Custom agents reside under [agents/](agents/). Token Saver is opt-in and does not pin a model; select the desired model and reasoning effort prior to starting a session.
 
 Skills reside under `skills/`. Their concise descriptions support task-based discovery; complete procedures load on demand. Each skill is self-contained: it holds its procedure, and where relevant its templates, rules, fidelity contract, validators, and references.
 
@@ -184,7 +182,7 @@ Edit the Markdown body to personalise the guidance. Because the user-profile dir
 
 | Integration | Compatibility | Purpose | Required |
 |-------------|---------------|---------|----------|
-| VS Code with GitHub Copilot Chat | User-profile prompt, custom-agent, hook, and skill discovery | Applies instructions, enforces the LiteLLM pre-execution gate, and exposes custom agents and on-demand skills | For Copilot |
+| VS Code with GitHub Copilot Chat | User-profile prompt, custom-agent, and skill discovery | Applies instructions and exposes custom agents and on-demand skills | For Copilot |
 | OpenAI Codex | Global `AGENTS.md` and user-level skill discovery | Reads the shared instruction library and exposes on-demand skills | For Codex |
 
 ## 🛡️ Privacy and Data
@@ -198,7 +196,6 @@ For the detailed description of how the application handles privacy and personal
 ### Requirements
 
 - [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/), required by the instruction-gate hook tests
 - [PowerShell](https://learn.microsoft.com/powershell/), required by the Windows installer
 - [Python 3](https://www.python.org/downloads/), required by the template validators
 - [PyYAML](https://pypi.org/project/PyYAML/), required only to parse workflow files during verification
@@ -208,12 +205,6 @@ For the detailed description of how the application handles privacy and personal
 Clone the repository and run the installer described under [Installation](#installation). Only the verification commands below need the listed requirements.
 
 ### Test
-
-Execute the instruction-gate hook tests:
-
-```bash
-node --test hooks/
-```
 
 Validate every governed GitHub document against its template:
 
@@ -229,10 +220,9 @@ Validate a generated Steam Workshop page description against its template:
 python3 skills/steam-workshop-page/validate_steam_workshop_page.py --force . path/to/workshop-description.bbcode
 ```
 
-Validate the hook, installer, and validator scripts for syntax errors:
+Validate the installer and validator scripts for syntax errors:
 
 ```bash
-node --check hooks/litellm-instruction-gate.cjs
 bash -n scripts/install.sh
 python3 -m py_compile skills/github-md-template-fidelity/validate_github_md.py skills/github-actions-workflow/validate_github_actions.py skills/steam-workshop-page/validate_steam_workshop_page.py
 ```
@@ -260,7 +250,7 @@ The [Verification workflow](.github/workflows/verification.yml) runs the tests a
 |----------|---------|--------------|
 | [Bash](https://github.com/hmlendea/github-copilot-memories/blob/master/.github/workflows/bash.yml) | Shell script linting | Lints every Bash script with ShellCheck at error severity |
 | [PowerShell](https://github.com/hmlendea/github-copilot-memories/blob/master/.github/workflows/powershell.yml) | PowerShell script linting | Lints every PowerShell script with PSScriptAnalyzer at error severity |
-| [Verification](https://github.com/hmlendea/github-copilot-memories/blob/master/.github/workflows/verification.yml) | Continuous verification | Runs the hook tests, validates every governed GitHub document and workflow file, and verifies skill frontmatter |
+| [Verification](https://github.com/hmlendea/github-copilot-memories/blob/master/.github/workflows/verification.yml) | Continuous verification | Validates every governed GitHub document and workflow file, and verifies skill frontmatter |
 
 ## 🗂️ Project Structure
 
@@ -270,9 +260,8 @@ The tracked project is content-focused. Instruction families are separated by la
 
 | Directory | Purpose |
 |-----------|---------|
-| [agents/](agents/) | Opt-in custom agents for restricted-tool execution and semantic instruction-compliance audits |
+| [agents/](agents/) | Opt-in custom agents for restricted-tool execution |
 | `codex/` | Global Codex instructions that select relevant files from the shared library |
-| [hooks/](hooks/) | Runtime instruction-read enforcement used by the LiteLLM agent |
 | `instructions/common/` | Shared coding, naming, error-handling, security and privacy, test-design, documentation, and skill-frontmatter principles |
 | `instructions/csharp/` | C# language, project, testing, mapping, logging, MonoGame, and NuciXNA guidance |
 | `instructions/gh-actions/` | GitHub Actions security guidance and security rules; the remaining GitHub Actions rules reside in the `github-actions-code-quality` skill |

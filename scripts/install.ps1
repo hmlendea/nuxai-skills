@@ -203,7 +203,6 @@ function Install-Copilot {
     New-DirectoryLink -SourcePath (Join-Path $SourceRoot 'instructions') -DestinationPath (Join-Path $CopilotHome 'instructions')
     New-DirectoryLink -SourcePath (Join-Path $SourceRoot 'skills') -DestinationPath (Join-Path $CopilotHome 'skills')
     New-DirectoryLink -SourcePath (Join-Path $SourceRoot 'agents') -DestinationPath (Join-Path $CopilotHome 'agents')
-    New-DirectoryLink -SourcePath (Join-Path $SourceRoot 'hooks') -DestinationPath (Join-Path $CopilotHome 'hooks')
 }
 
 function Install-Codex {

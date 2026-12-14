@@ -4,7 +4,6 @@
 !agents/
 !/docs/
 !/docs/*
-!hooks/
 !instructions/
 !scripts/
 !skills/

@@ -231,7 +231,6 @@ install_copilot() {
     replace_symlink "${SOURCE_ROOT}/instructions" "${COPILOT_HOME_DIRECTORY}/instructions"
     replace_symlink "${SOURCE_ROOT}/skills" "${COPILOT_HOME_DIRECTORY}/skills"
     replace_symlink "${SOURCE_ROOT}/agents" "${COPILOT_HOME_DIRECTORY}/agents"
-    replace_symlink "${SOURCE_ROOT}/hooks" "${COPILOT_HOME_DIRECTORY}/hooks"
     return 0
 }
 

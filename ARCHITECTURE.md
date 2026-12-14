@@ -13,7 +13,6 @@ This document describes the current architecture of the GitHub Copilot Memories 
   - [Skills](#skills)
   - [Agents](#agents)
   - [Installation Scripts](#installation-scripts)
-  - [Hooks](#hooks)
   - [Codex Entry Point](#codex-entry-point)
 - [Dependency Direction and Rules](#dependency-direction-and-rules)
 - [Deployment and Operations](#deployment-and-operations)
@@ -35,7 +34,6 @@ flowchart LR
         A["Instruction Files<br/>instructions/"]
         B["Skills<br/>skills/"]
         C["Agents<br/>agents/"]
-        D["Hooks<br/>hooks/"]
         E["Codex AGENTS.md<br/>codex/AGENTS.md"]
     end
     F["GitHub Copilot Chat"]
@@ -43,31 +41,28 @@ flowchart LR
     F -->|"reads via applyTo globs"| A
     F -->|"discovers and loads"| B
     F -->|"selects from agent picker"| C
-    F -->|"executes at session start"| D
     G -->|"reads via AGENTS.md"| E
     G -->|"discovers and loads"| B
 end
 ```
 
 The principal external boundaries are:
-- **GitHub Copilot Chat:** Consumes instruction files through `applyTo` globs and descriptions, loads skills on demand, selects custom agents from the agent picker, and executes hooks at session start.
+- **GitHub Copilot Chat:** Consumes instruction files through `applyTo` globs and descriptions, loads skills on demand, and selects custom agents from the agent picker.
 - **OpenAI Codex:** Reads the global `AGENTS.md` and user-level skills directory to discover and apply relevant instructions.
 
 ## 🏗️ Architectural Style
 
-The repository follows a content-library architectural style. Instruction files are organised by concern (common, language, framework) and activated through narrowly scoped `applyTo` globs and semantic descriptions. Skills are self-contained procedures discovered by name or description. Agents are opt-in execution modes with restricted or extended tool sets. Hooks enforce pre-execution instruction gating.
+The repository follows a content-library architectural style. Instruction files are organised by concern (common, language, framework) and activated through narrowly scoped `applyTo` globs and semantic descriptions. Skills are self-contained procedures discovered by name or description. Agents are opt-in execution modes with restricted or extended tool sets.
 
 ```mermaid
 flowchart LR
     A["Instruction Files<br/>by language/concern"]
     B["Skills<br/>on-demand procedures"]
     C["Agents<br/>execution modes"]
-    D["Hooks<br/>runtime enforcement"]
     E["Codex AGENTS.md<br/>entry point"]
     A -->|"applyTo globs"| F["Copilot Chat"]
     B -->|"skill discovery"| F
     C -->|"agent picker"| F
-    D -->|"session start"| F
     E -->|"global instructions"| G["OpenAI Codex"]
     B -->|"skill discovery"| G
 end
@@ -77,8 +72,6 @@ The principal architecture boundaries are:
 - **Instruction Files:** Content-scoped guidance activated by `applyTo` globs; no runtime execution.
 - **Skills:** Self-contained procedures with concise descriptions for discovery; full procedures load on demand. The `reverse-engineering` skill covers evidence-led investigation of shipped artefacts without registering analysis engines or runtime providers.
 - **Agents:** Opt-in execution modes with defined tool restrictions and reporting styles.
-- **Hooks:** Runtime scripts that enforce instruction gating before model invocation.
-
 ## 🔄 Runtime Process
 
 The repository content is consumed at session start and on demand. There is no persistent runtime process.
@@ -88,9 +81,8 @@ flowchart TD
     A["User opens project in VS Code or Codex"] --> B{"Copilot Chat or Codex?"}
     B -->|"Copilot Chat"| C["Load instruction files via applyTo globs"]
     B -->|"Codex"| D["Read global AGENTS.md"]
-    C --> E["Execute hooks at session start"]
+    C --> G["Load instruction files"]
     D --> F["Read linked instructions directory"]
-    E --> G["Inject path-scoped instructions"]
     F --> G
     G --> H["User submits request"]
     H --> I["Match instructions by applyTo/description"]
@@ -105,7 +97,7 @@ end
 
 The principal runtime sequence is:
 1. User opens a project in VS Code with Copilot Chat or starts a Codex session.
-2. Instruction files are loaded via `applyTo` globs (Copilot) or the global `AGENTS.md` (Codex); hooks execute at session start to inject path-scoped instructions.
+2. Instruction files are loaded via `applyTo` globs (Copilot) or the global `AGENTS.md` (Codex).
 3. User submits a request; matching instructions, skills, and agents are selected and applied to generate a response.
 
 ## 🗂️ Architectural Areas
@@ -258,19 +250,6 @@ Boundary rules:
 - Scripts must move existing real destinations aside as `.backup` paths before linking.
 - Scripts must not overwrite repository files or expose credentials.
 
-### Hooks
-
-Paths:
-- `hooks/`
-
-Responsibilities:
-- Enforce pre-execution instruction gating for the LiteLLM agent.
-- Inject path-scoped common, language, and detected programming-language instructions at session start.
-
-Boundary rules:
-- Hooks must not modify repository content.
-- Hooks must preserve state across prompts and request recovery.
-
 ### Codex Entry Point
 
 Paths:
@@ -300,7 +279,6 @@ The principal dependency rules are:
 - Instruction files must not depend on external services at runtime.
 - Skills must not depend on external services beyond repository evidence.
 - Agents must not pin a model; the user selects the model and reasoning effort.
-- Hooks must not modify repository content.
 
 ## 🚀 Deployment and Operations
 
@@ -317,7 +295,7 @@ The repository is deployed through GitHub. Users install it by cloning the repos
 
 ## ✅ Testing and Verification
 
-The repository contains executable tests. The `hooks/` directory includes a test file (`litellm-instruction-gate.test.cjs`) that validates the instruction-gate hook. The `skills/github-md-template-fidelity/` directory includes a validation script (`validate_github_md.py`) that checks template fidelity for generated GitHub markdown files in personal repositories owned by the current git user; `--force` asserts an explicit template request and bypasses the ownership scope. The `skills/github-actions-workflow/` directory includes a validation script (`validate_github_actions.py`) that checks template fidelity for generated GitHub Actions workflows under the same ownership scope, with `--force` asserting an explicit template request. The `skills/steam-workshop-page/` directory includes a validation script (`validate_steam_workshop_page.py`) that checks the fixed header and donate-banner blocks, the Steam link-filter wrapper, the BBCode-only constraint, placeholder clearance, and BBCode tag balance for generated Workshop page descriptions. The `.github/workflows/verification.yml` workflow executes the hook tests, validates every governed GitHub document against its template, and parses every workflow file; it sets the `--force` environment equivalents because the repository is a personal repository owned by the current git user. The `.github/workflows/bash.yml` workflow lints the shell installer with ShellCheck at error severity, and the `.github/workflows/powershell.yml` workflow lints the PowerShell installer with PSScriptAnalyzer at error severity. The `skills/ui-design-review/` directory includes a heuristic audit script (`design-audit.mjs`) that requires Playwright and exits with status 2 when high-severity findings exist.
+The repository validates its own content rather than executing tests. The `skills/github-md-template-fidelity/` directory includes a validation script (`validate_github_md.py`) that checks template fidelity for generated GitHub markdown files in personal repositories owned by the current git user; `--force` asserts an explicit template request and bypasses the ownership scope. The `skills/github-actions-workflow/` directory includes a validation script (`validate_github_actions.py`) that checks template fidelity for generated GitHub Actions workflows under the same ownership scope, with `--force` asserting an explicit template request. The `skills/steam-workshop-page/` directory includes a validation script (`validate_steam_workshop_page.py`) that checks the fixed header and donate-banner blocks, the Steam link-filter wrapper, the BBCode-only constraint, placeholder clearance, and BBCode tag balance for generated Workshop page descriptions. The `.github/workflows/verification.yml` workflow validates every governed GitHub document against its template and parses every workflow file; it sets the `--force` environment equivalents because the repository is a personal repository owned by the current git user. The `.github/workflows/bash.yml` workflow lints the shell installer with ShellCheck at error severity, and the `.github/workflows/powershell.yml` workflow lints the PowerShell installer with PSScriptAnalyzer at error severity. The `skills/ui-design-review/` directory includes a heuristic audit script (`design-audit.mjs`) that requires Playwright and exits with status 2 when high-severity findings exist.
 
 Execute the principal automated verification with:
 
