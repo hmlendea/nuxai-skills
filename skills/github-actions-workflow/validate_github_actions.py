@@ -39,6 +39,7 @@ TEMPLATE_MAP = {
     "security-dotnet.yml": ("security-dotnet.yml", "security.yml", "security-dotnet.md"),
     "security-android.yml": ("security-android.yml", "security.yml", "security-android.md"),
     "security-python.yml": ("security-python.yml", "security.yml", "security-python.md"),
+    "security-electron.yml": ("security-electron.yml", "security.yml", "security-electron.md"),
     "security-rust.yml": ("security-rust.yml", "security.yml", "security-rust.md"),
     "nexus-mods-release.yml": ("nexus-mods-release.yml", "nexus-mods-release.yml", "nexus-mods-release.md"),
     "nuget-release.yml": ("nuget-release.yml", "nuget-release.yml", "nuget-release.md"),
@@ -73,6 +74,7 @@ SHARED_OUTPUT_VARIANTS = {
         "android": "security-android.yml",
         "rust": "security-rust.yml",
         "python": "security-python.yml",
+        "electron": "security-electron.yml",
     },
 }
 
@@ -84,6 +86,7 @@ SECURITY_VISIBILITY_GATED_TARGETS = {
     "security-android.yml",
     "security-rust.yml",
     "security-python.yml",
+    "security-electron.yml",
 }
 
 

@@ -11,6 +11,7 @@ When creating or revising workflow files, use these canonical file names:
 - .NET workflows: `dotnet.yml`
 - Android Security workflows: `security.yml`
 - Android workflows: `android.yml`
+- Electron Security workflows: `security.yml`
 - Bash workflows: `bash.yml`
 - GitHub Release workflows: `github-release.yml`
 - Nexus Mods workflows: `nexus-mods-release.yml`
@@ -26,7 +27,7 @@ Do not use alternative names for these workflow categories unless the user expli
 
 ## Repository Visibility Requirement
 
-GitHub Code Scanning requires a public repository, or GitHub Enterprise Cloud with GitHub Advanced Security. Before creating or revising any `security.yml` workflow (the .NET, Android, Python, or Rust variant), confirm the repository visibility:
+GitHub Code Scanning requires a public repository, or GitHub Enterprise Cloud with GitHub Advanced Security. Before creating or revising any `security.yml` workflow (the .NET, Android, Python, Electron, or Rust variant), confirm the repository visibility:
 
 ```bash
 gh api repos/<owner>/<repo> --jq .visibility   # must return "public"

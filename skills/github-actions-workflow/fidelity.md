@@ -14,7 +14,7 @@ When generating or revising any GitHub Actions workflow from a template (`bash.y
 
 `github-release.yml` has seven mutually exclusive variants — `github-release-dotnet.yml`, `github-release-nuget.yml`, `github-release-kotlin-android.yml`, `github-release-dotnet-android.yml`, `github-release-electron.yml`, `github-release-rust.yml`, and `github-release-mod.yml` — selected from evidence; all other rules in this contract apply equally to each variant.
 
-`security.yml` has four mutually exclusive variants — `security-dotnet.yml`, `security-android.yml`, `security-python.yml`, and `security-rust.yml` — selected from evidence; all other rules in this contract apply equally to each variant.
+`security.yml` has five mutually exclusive variants — `security-dotnet.yml`, `security-android.yml`, `security-python.yml`, `security-electron.yml`, and `security-rust.yml` — selected from evidence; all other rules in this contract apply equally to each variant.
 
 ## Repository Visibility Gate (`security.yml`)
 

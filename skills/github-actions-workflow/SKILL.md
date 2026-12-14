@@ -5,7 +5,7 @@ description: "Use when creating or revising any GitHub Actions workflow, includi
 
 # GitHub Actions Workflow
 
-Use this skill for every creation or revision of a workflow under `.github/workflows/`, and for requests to generate any workflow covered by the repository's GitHub Actions instructions. The canonical YAML templates, their generation rules, the fidelity contract, and the validator all live in this skill. The canonical workflows currently cover Bash, PowerShell, Rust, .NET, Android, the three security variants, NuGet.org release, Nexus Mods, Steam Workshop, and the six GitHub Release variants.
+Use this skill for every creation or revision of a workflow under `.github/workflows/`, and for requests to generate any workflow covered by the repository's GitHub Actions instructions. The canonical YAML templates, their generation rules, the fidelity contract, and the validator all live in this skill. The canonical workflows currently cover Bash, PowerShell, Rust, .NET, Android, the five security variants, NuGet.org release, Nexus Mods, Steam Workshop, and the six GitHub Release variants.
 
 ## Fidelity scope (precondition)
 
@@ -58,6 +58,7 @@ All resource paths above are relative to the skill directory `skills/github-acti
 | Android Security | `security.yml` | `templates/security-android.yml` | `rules/security-android.md` |
 | .NET Security | `security.yml` | `templates/security-dotnet.yml` | `rules/security-dotnet.md` |
 | Python Security | `security.yml` | `templates/security-python.yml` | `rules/security-python.md` |
+| Electron Security | `security.yml` | `templates/security-electron.yml` | `rules/security-electron.md` |
 | Rust Security | `security.yml` | `templates/security-rust.yml` | `rules/security-rust.md` |
 | Nexus Mods | `nexus-mods-release.yml` | `templates/nexus-mods-release.yml` | `rules/nexus-mods-release.md` |
 | NuGet.org release | `nuget-release.yml` | `templates/nuget-release.yml` | `rules/nuget-release.md` |
@@ -72,7 +73,7 @@ All resource paths above are relative to the skill directory `skills/github-acti
 | Steam Workshop | `steam-workshop-release.yml` | `templates/steam-workshop-release.yml` | `rules/steam-workshop-release.md` |
 | Release assets | `release-assets.yml` | — (no canonical template) | `rules/release-assets.md` |
 
-`github-release.yml` has seven mutually exclusive templates; select exactly one from evidence. Use `github-release-kotlin-android.yml` for Kotlin Android projects that build an APK through `./gradlew`, and `github-release-dotnet-android.yml` for .NET for Android projects that build a release APK through `dotnet publish` and the `android` workload. `github-release-rust.yml` covers compilable Rust projects whose `cargo build --release` output is the release artefact. `security.yml` has four mutually exclusive templates (`security-dotnet.yml`, `security-android.yml`, `security-python.yml`, and `security-rust.yml`); select exactly one from evidence. Use `security-python.yml` for Python repositories, `security-rust.yml` for Rust repositories, `security-dotnet.yml` for .NET repositories — including .NET for Android repositories, whose template carries an optional `Install the Android workload` step gated by a guidance comment — and `security-android.yml` for Android projects that build an APK through Gradle. `github-release-mod.yml` covers content-only or packaged repositories — game mods, asset packs, and the like — whose distributable content is committed rather than compiled. For `release-assets.yml` and any other workflow, use the general Actions instruction and repository evidence, preserve existing behaviour, and document the workflow from its actual YAML rather than inventing a template.
+`github-release.yml` has seven mutually exclusive templates; select exactly one from evidence. Use `github-release-kotlin-android.yml` for Kotlin Android projects that build an APK through `./gradlew`, and `github-release-dotnet-android.yml` for .NET for Android projects that build a release APK through `dotnet publish` and the `android` workload. `github-release-rust.yml` covers compilable Rust projects whose `cargo build --release` output is the release artefact. `security.yml` has five mutually exclusive templates (`security-dotnet.yml`, `security-android.yml`, `security-python.yml`, `security-electron.yml`, and `security-rust.yml`); select exactly one from evidence. Use `security-python.yml` for Python repositories, `security-electron.yml` for Electron repositories, `security-rust.yml` for Rust repositories, `security-dotnet.yml` for .NET repositories — including .NET for Android repositories, whose template carries an optional `Install the Android workload` step gated by a guidance comment — and `security-android.yml` for Android projects that build an APK through Gradle. `github-release-mod.yml` covers content-only or packaged repositories — game mods, asset packs, and the like — whose distributable content is committed rather than compiled. For `release-assets.yml` and any other workflow, use the general Actions instruction and repository evidence, preserve existing behaviour, and document the workflow from its actual YAML rather than inventing a template.
 
 ## Validation Pipeline (MANDATORY — NO SHORTCUTS)
 
@@ -86,7 +87,7 @@ Read all applicable files completely — no partial reads:
 ### Step 2: Evidence Collection
 Resolve every placeholder and conditional step from repository evidence: default branch, repository .NET version, MonoGame usage, primary project path and release asset glob, NuGet package ID, Nexus Mods file ID, Steam identifiers, and existing workflows. Preserve unrelated working-tree changes.
 
-**`security.yml` visibility gate (blocking):** before creating or revising `security.yml` (any of the .NET, Android, Python, or Rust variants), confirm the repository is public with `gh api repos/<owner>/<repo> --jq .visibility`. GitHub Code Scanning requires a public repository (or GitHub Enterprise Cloud with GitHub Advanced Security). If visibility is `private` or `internal`, or cannot be confirmed, **REFUSE** the request, explain that CodeQL requires the repository to be public, and create nothing — no partial workflow and no weakened permissions.
+**`security.yml` visibility gate (blocking):** before creating or revising `security.yml` (any of the .NET, Android, Python, Electron, or Rust variants), confirm the repository is public with `gh api repos/<owner>/<repo> --jq .visibility`. GitHub Code Scanning requires a public repository (or GitHub Enterprise Cloud with GitHub Advanced Security). If visibility is `private` or `internal`, or cannot be confirmed, **REFUSE** the request, explain that CodeQL requires the repository to be public, and create nothing — no partial workflow and no weakened permissions.
 
 ### Step 3: Template Processing (strict)
 Process the template top to bottom:
@@ -168,6 +169,7 @@ python3 skills/github-actions-workflow/validate_github_actions.py --variant mod 
 python3 skills/github-actions-workflow/validate_github_actions.py --variant android /path/to/repo security.yml generated_security.yml
 python3 skills/github-actions-workflow/validate_github_actions.py --variant python /path/to/repo security.yml generated_security.yml
 python3 skills/github-actions-workflow/validate_github_actions.py --variant rust /path/to/repo security.yml generated_security.yml
+python3 skills/github-actions-workflow/validate_github_actions.py --variant electron /path/to/repo security.yml generated_security.yml
 
 # Enforce fidelity regardless of ownership (explicit template request)
 python3 skills/github-actions-workflow/validate_github_actions.py --force /path/to/repo security.yml generated_security.yml
