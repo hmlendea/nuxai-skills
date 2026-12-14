@@ -26,7 +26,7 @@ This template defines no placeholders.
 - The workflow `name` is `PowerShell`.
 - Triggers are `push`, `pull_request` (both on `master`), and `workflow_dispatch`.
 - Top-level `permissions` sets `contents: read`.
-- The `lint` job runs on `windows-latest`, installs PSScriptAnalyzer, and lints PowerShell scripts with `Invoke-ScriptAnalyzer -Path . -Recurse -Include *.ps1, *.psm1, *.psd1 -Severity Error -EnableExit`.
+- The `lint` job runs on `windows-latest`, installs PSScriptAnalyzer, and lints PowerShell scripts with `Invoke-ScriptAnalyzer -Path (Get-ChildItem -Path . -Recurse -File -Include '*.ps1', '*.psm1', '*.psd1') -Severity Error -EnableExit`.
 - Every fixed template line is present verbatim; no placeholder, added comment, or reformatted line remains.
 - No secret, credential, or personal datum is exposed.
 

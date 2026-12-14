@@ -237,7 +237,7 @@ shellcheck **/*.sh --severity error
 Lint the PowerShell scripts with [PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer):
 
 ```powershell
-Invoke-ScriptAnalyzer -Path . -Recurse -Include *.ps1, *.psm1, *.psd1 -Severity Error
+Invoke-ScriptAnalyzer -Path (Get-ChildItem -Path . -Recurse -File -Include '*.ps1', '*.psm1', '*.psd1') -Severity Error
 ```
 
 ### Continuous Integration
