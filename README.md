@@ -45,6 +45,7 @@ A curated collection of instruction files and skills that encode reusable coding
 - Generates evidence-based README, architecture, roadmap, privacy, security, and GitHub Actions documents from strict templates.
 - Assesses secrets handling, credential exposure, rotation, and vault integration against OWASP and NIST guidance.
 - Prevents secrets, credentials, personal data, system-specific details, and private agent configuration details from leaking into tracked files, commits, publications, or third-party requests through an always-on security instruction and the mandatory `leak-prevention` scan.
+- Prohibits agent-run terminal commands that prompt interactively for a password, passphrase, token, credential, consent, or elevated privilege via an always-on terminal-safety instruction, requiring explicit non-interactive mode or a handoff of the exact command for the user to execute interactively.
 - Reviews code, pull requests, and diffs against OWASP ASVS 4.0.3 and the CWE Top 25 (2024), reporting severity-rated findings and remediation.
 - Reviews REST, GraphQL, gRPC, and hybrid APIs against the OWASP API Security Top 10:2023, with C# and .NET guidance.
 - Assesses prompt injection risk in LLM-integrated applications against OWASP LLM01:2025 and MITRE ATLAS AML.T0051.
