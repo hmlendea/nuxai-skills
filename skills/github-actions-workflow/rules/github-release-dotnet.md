@@ -13,21 +13,34 @@ Strict fidelity applies to every `github-release.yml` creation or revision and o
 
 ### Placeholders
 
+The workflow-level `env` block holds the project-specific values; steps reference them as shell variables.
+
 | Placeholder | Replacement |
 |-------------|-------------|
-| `[[DOTNET_PROJECT_PATH]]` | The repository-relative path of the primary project file whose `TargetFramework` determines the .NET version (for example `NuciCraft.API/NuciCraft.API.csproj`). |
-| `[[RELEASE_ASSET_GLOB]]` | The repository-relative glob of the release assets produced by the release script (for example `NuciCraft.API/bin/Release/nucicraft-api_*`). |
+| `[[APPLICATION_NAME]]` | The application (repository) name used as the release artefact prefix, for example `personal-presentation-website`. Derive it from the repository name. |
+| `[[BINARY_FILE_LABEL]]` | The binary file name label replaced by `[[APPLICATION_NAME]]` when a lone binary is renamed, for example `PersonalPresentationWebsite`. Derive it from the primary project's file name without `.csproj` (or its `<RootNamespace>` when set). |
+| `[[MAIN_PROJECT_DIRECTORY]]` | The repository-relative directory of the primary project, for example `PersonalPresentationWebsite`. Derive it from the primary project file path. |
+| `[[MAIN_PROJECT_FILE]]` | The repository-relative path of the primary project file, for example `PersonalPresentationWebsite/PersonalPresentationWebsite.csproj`. Its `TargetFramework` determines the .NET version. |
+
+### Behaviour
+
+- The `release` job runs a matrix over the supported runtime identifiers (`linux-arm`, `linux-arm64`, `linux-x64`, `osx-arm64`, `osx-x64`, `win-arm64`, `win-x64`) with `fail-fast: false`; each matrix job publishes its own self-contained artefact for its runtime (`dotnet publish --self-contained true`). Do not substitute a remote release script.
+- The release tag version is validated as semantic versioning, and the version, assembly version (`<major>.<minor>.<patch>.0`), file version, and informational version are set from it.
+- Gitignored data files (`Data/*.json`, `Data/*.xml` under the main project directory) are removed from the publish output.
+- A lone output file is copied, renamed to `<APPLICATION_NAME>_<version>_<rid>`; otherwise the output directory is packaged as `<APPLICATION_NAME>_<version>_<rid>.zip` with `zip -q -9`.
+- Each matrix job attaches its artefact to the release with `softprops/action-gh-release@v2`; do not publish through a glob.
 
 ### Failure Behaviour
 
-- If the primary project path or release asset glob cannot be determined from evidence, cease generation and ask one concise clarification question. Never invent a path or glob.
+- If any `env` placeholder value cannot be determined from evidence, cease generation and ask one concise clarification question. Never invent a value.
 
 ### Mandatory Validation Before Final Output
 
 - The output file is named `github-release.yml`.
 - The workflow `name` is `GitHub Release` and triggers on published releases.
 - Top-level `permissions` sets `contents: write`.
-- The `release` job determines the .NET version from `[[DOTNET_PROJECT_PATH]]`, builds the release artefacts through the shared release script, and publishes `[[RELEASE_ASSET_GLOB]]` with `softprops/action-gh-release@v2`.
+- The `env` block sets `APPLICATION_NAME`, `BINARY_FILE_LABEL`, `MAIN_PROJECT_DIRECTORY`, and `MAIN_PROJECT_FILE` from evidence; no step hardcodes the project path.
+- The `release` job determines the .NET version from `${MAIN_PROJECT_FILE}`, validates the tag as semantic versioning, publishes one self-contained artefact per matrix runtime identifier, and attaches it with `softprops/action-gh-release@v2`.
 - Every fixed template line is present verbatim; no placeholder or reformatted line remains.
 - No secret value, credential, or personal datum is exposed.
 
