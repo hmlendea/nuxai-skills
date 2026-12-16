@@ -244,6 +244,7 @@ For each target file type, verify:
 - [ ] Supported versions/distribution channels
 - [ ] Vulnerability reporting process
 - [ ] Disclosure policy
+- [ ] Dependency updates
 - [ ] Safe harbour statement
 - [ ] Recognition practice
 

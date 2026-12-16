@@ -44,6 +44,7 @@ Include these sections only when the specified conditions are met:
 | Table of Contents | Always include. | Include all `##`, `###`, and `####` headings in order, excluding the Table of Contents heading itself. |
 | Scope | Always include. | Distinguish in-scope and out-of-scope report categories. |
 | Disclosure Policy | Always include. | State coordinated disclosure expectations. |
+| Dependency Updates | An automated dependency update configuration exists (for example a Dependabot configuration). | Include the fixed Dependabot description and its validation-workflow links. Omit when unavailable. |
 | Safe Harbour | A good-faith testing statement exists or is required by maintainers. | Omit when unavailable. |
 | Recognition | The project publicly acknowledges reporters. | Omit when unavailable. |
 | Automated Security Scanning | An automated security scanning GitHub Actions workflow exists. | Include the fixed scan description bullets and the publication links; resolve `[[SCAN_DESCRIPTION]]`, `[[WHAT_IS_SCANNED_1]]`, `[[WHAT_IS_SCANNED_1_DESCRIPTION]]`, `[[WHAT_IS_SCANNED_2]]`, `[[WHAT_IS_SCANNED_2_DESCRIPTION]]`, `[[GITHUB_REPO_USERNAME]]`, `[[GITHUB_REPO_NAME]]`, and `[[SECURITY_WORKFLOW_FILE]]` from repository evidence. |

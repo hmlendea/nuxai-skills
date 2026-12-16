@@ -56,6 +56,11 @@ This project follows coordinated disclosure:
 3. Public disclosure is published after a fix, mitigation, or agreed risk decision is available.
 4. Credit is attributed in accordance with reporter preference and project policy.
 
+<!-- Only if an automated dependency update configuration exists. -->
+## 📦 Dependency Updates
+
+[Dependabot](https://github.com/[[GITHUB_REPO_USERNAME]]/[[GITHUB_REPO_NAME]]/blob/master/.github/dependabot.yml) opens [[SCHEDULE_INTERVAL]] pull requests to keep NuGet package references current. <!-- Only if the `dotnet.yml` workflow exists -->Each pull request is validated by the [`.NET`](https://github.com/[[GITHUB_REPO_USERNAME]]/[[GITHUB_REPO_NAME]]/actions/workflows/dotnet.yml) workflow before merge.
+
 <!-- Only if an automated security scanning GitHub Actions workflow exists. -->
 ## 🔍 Automated Security Scanning
 
