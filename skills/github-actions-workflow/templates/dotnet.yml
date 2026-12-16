@@ -8,14 +8,25 @@ on:
 
 jobs:
   build:
-    name: Build
-    runs-on: ubuntu-latest
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: Linux
+          - os: macos-latest
+            name: macOS
+          - os: windows-latest
+            name: Windows
 
     steps:
     - uses: actions/checkout@v7
 
     - name: Determine the .NET version
       id: dotnet
+      shell: bash
       run: |
         TARGET_FRAMEWORK="$(sed -n 's|.*<TargetFramework>\(.*\)</TargetFramework>.*|\1|p' [[DOTNET_PROJECT_PATH]] | head -n 1)"
 
@@ -34,12 +45,17 @@ jobs:
 
     # Only include this step if the project uses MonoGame. Otherwise, remove it.
     - name: Setup MGCB
+      shell: bash
       run: |
         dotnet tool install --global dotnet-mgcb
-        ln -s ~/.dotnet/tools/mgcb ~/.dotnet/tools/dotnet-mgcb
+
+        if [[ "${RUNNER_OS}" != "Windows" ]]; then
+          ln -s ~/.dotnet/tools/mgcb ~/.dotnet/tools/dotnet-mgcb
+        fi
 
     # Only include this step if the project uses MonoGame. Otherwise, remove it.
     - name: Setup fonts
+      if: runner.os == 'Linux'
       run: |
         echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
         sudo apt install ttf-mscorefonts-installer
