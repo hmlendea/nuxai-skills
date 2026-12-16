@@ -29,7 +29,7 @@ Strict fidelity applies to every `dotnet.yml` creation or revision and overrides
 - The output file is named `dotnet.yml`.
 - The workflow `name` is `.NET`.
 - Triggers are `push` and `pull_request` on `master`.
-- The `build` job runs a matrix over `macos-latest` (`macOS`), `ubuntu-latest` (`Linux`), and `windows-latest` (`Windows`) with `fail-fast: false`, `runs-on: ${{ matrix.os }}`, and `name: Build (${{ matrix.name }})`; every matrix leg performs restore, build, and test.
+- The `build` job runs a matrix over `ubuntu-latest` (`Linux`) and `windows-latest` (`Windows`) with `fail-fast: false`, `runs-on: ${{ matrix.os }}`, and `name: Build (${{ matrix.name }})`; every matrix leg performs restore, build, and test.
 - `actions/setup-dotnet@v5` is used with `${{ steps.dotnet.outputs.version }}.x`, derived from `[[DOTNET_PROJECT_PATH]]` by the `Determine the .NET version` step.
 - The MonoGame steps are either both present (immediately before `Restore dependencies`) with their directive comments removed, or both absent. `Setup MGCB` runs on every matrix leg with `shell: bash` and creates the `dotnet-mgcb` link only when `RUNNER_OS` is not `Windows`; `Setup fonts` is restricted to `runner.os == 'Linux'`.
 - Every fixed template line is present verbatim; no placeholder, guidance comment, or reformatted line remains.
