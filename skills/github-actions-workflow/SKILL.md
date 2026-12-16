@@ -7,6 +7,8 @@ description: "Use when creating or revising any GitHub Actions workflow, includi
 
 Use this skill for every creation or revision of a workflow under `.github/workflows/`, and for requests to generate any workflow covered by the repository's GitHub Actions instructions. The canonical YAML templates, their generation rules, the fidelity contract, and the validator all live in this skill. The canonical workflows currently cover Bash, PowerShell, Rust, .NET, Android, the five security variants, NuGet.org release, Nexus Mods, Steam Workshop, and the six GitHub Release variants.
 
+Dependabot configuration is **not** a GitHub Actions workflow. For `.github/dependabot.yml`, use the `dependabot-config` skill instead; never place a Dependabot configuration under `.github/workflows/`.
+
 ## Fidelity scope (precondition)
 
 Strict template fidelity applies **only to personal repositories owned by the current git user** — repositories whose GitHub owner is a personal account (`owner.type == "User"`) and whose owner matches the current git user. Organization-owned repositories and repositories owned by another user are out of strict-fidelity scope; the validator skips all fidelity checks for them.
