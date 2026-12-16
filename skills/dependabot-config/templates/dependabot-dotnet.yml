@@ -8,9 +8,6 @@ updates:
     schedule:
       interval: "[[SCHEDULE_INTERVAL]]"
     open-pull-requests-limit: [[OPEN_PULL_REQUESTS_LIMIT]]
-    # Regular applications control their own dependency resolution, so
-    # pull requests can always increase references to the latest version.
-    versioning-strategy: "increase"
     # Only include this block when dependency groups are evidenced. Otherwise, remove it.
     groups:
       [[GROUP_NAME]]:

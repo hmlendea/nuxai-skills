@@ -9,7 +9,7 @@ Strict fidelity applies to every `dependabot.yml` creation or revision and overr
 1. Use this template only for .NET repositories that build applications or services and do **not** publish a consumable NuGet package: the repository controls its own dependency resolution and ships built artefacts. For NuGet libraries — repositories that host a package published to a registry — use `rules/dependabot-nuget.md` and `templates/dependabot-nuget.yml` instead.
 2. Start from an exact copy of `templates/dependabot-dotnet.yml`; preserve keys, ordering, indentation, and quoting.
 3. Replace only `[[PLACEHOLDER]]` tokens with single evidence-based values.
-4. `versioning-strategy: "increase"` is fixed content for this template and must remain: an application always increases its references to the latest resolvable version, since no downstream consumer constrains its ranges.
+4. Do not emit `versioning-strategy` for NuGet entries: GitHub's Dependabot schema rejects it for this ecosystem, even though the generic schema lists the key.
 5. The `include: "scope"` key is gated by an adjacent `# Only include this key when ... Otherwise, remove it:` comment. Include the key **and** its directive comment only when the repository's commit convention requires a Conventional-Commits scope; otherwise remove the key **and** its directive comment in their entirety.
 6. Repeat the `[[GROUP_NAME]]` block once per evidenced dependency group and then remove the placeholder block; when no group is evidenced, remove the entire `groups:` key.
 7. Remove every guidance comment from the delivered file; the delivered `dependabot.yml` contains no `# Only include ...` comment.
@@ -37,7 +37,7 @@ Strict fidelity applies to every `dependabot.yml` creation or revision and overr
 - The output file is named `.github/dependabot.yml` and is valid YAML that parses.
 - `version: 2` is present, followed by an `updates:` list.
 - Every `package-ecosystem` value is a supported ecosystem string and every `directory` exists and contains the manifests it watches.
-- `versioning-strategy: "increase"` is present with its descriptive comment intact.
+- No `versioning-strategy` key is present in NuGet update entries.
 - `include: "scope"` is present only when evidenced, and its directive comment is removed.
 - Every group name and package ID agrees with repository evidence; no empty `groups:` key or unused placeholder remains.
 - The `# Only include ...` guidance comment and any unused guidance comments are removed.
