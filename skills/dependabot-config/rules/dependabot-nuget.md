@@ -18,7 +18,7 @@ Strict fidelity applies to every `dependabot.yml` creation or revision and overr
 |-------------|-------------|
 | `[[CI_WORKFLOW_NAME]]` | Display name of the repository's principal validation workflow, in backticks in the comment (for example the `.NET` workflow's name, `.NET`). |
 | `[[MANIFEST_DIRECTORY]]` | Repository-root-relative directory holding the manifests to watch; `/` when manifests are at the repository root. Add one `updates:` entry per distinct manifest directory. |
-| `[[SCHEDULE_INTERVAL]]` | `daily`, `weekly`, or `monthly`, from repository maintenance policy. |
+| `[[SCHEDULE_INTERVAL]]` | `daily`, `weekly`, or `monthly`. Use the value from repository maintenance policy; when the policy does not specify one, use `weekly`. |
 | `[[OPEN_PULL_REQUESTS_LIMIT]]` | Integer limit on concurrently open Dependabot pull requests. |
 | `[[GROUP_NAME]]` | Kebab-case name for a dependency group (for example `test-dependencies`). |
 | `[[GROUPED_PACKAGE]]` | NuGet package ID included in the group; repeat the line per package. |
@@ -27,7 +27,7 @@ Strict fidelity applies to every `dependabot.yml` creation or revision and overr
 
 ### Failure Behaviour
 
-- If a mandatory value (manifest directory, principal CI workflow name, or commit prefix) cannot be determined from evidence, cease generation and ask one concise clarification question. Never invent a group membership, schedule, or prefix.
+- If a mandatory value (manifest directory, principal CI workflow name, or commit prefix) cannot be determined from evidence, cease generation and ask one concise clarification question. Never invent a group membership or prefix; the documented `weekly` fallback for `[[SCHEDULE_INTERVAL]]` is not an invention.
 
 ### Mandatory Validation Before Final Output
 

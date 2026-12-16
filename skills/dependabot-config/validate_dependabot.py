@@ -30,6 +30,7 @@ REQUIRED_UPDATE_KEYS = ("package-ecosystem:", "directory:", "schedule:")
 
 # Target key -> (template file, output file, rules file).
 TEMPLATE_MAP = {
+    "dependabot-dotnet.yml": ("dependabot-dotnet.yml", ".github/dependabot.yml", "dependabot-dotnet.md"),
     "dependabot-nuget.yml": ("dependabot-nuget.yml", ".github/dependabot.yml", "dependabot-nuget.md"),
 }
 
@@ -438,6 +439,9 @@ def resolve_target(argument: str) -> Optional[str]:
 
     if argument in ("dependabot.yml", ".github/dependabot.yml", "nuget"):
         return "dependabot-nuget.yml"
+
+    if argument in ("dotnet", "nuget-dotnet"):
+        return "dependabot-dotnet.yml"
 
     return None
 

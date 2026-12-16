@@ -50,7 +50,8 @@ All resource paths above are relative to the skill directory `skills/dependabot-
 
 | Target | Output file | Template | Rules |
 |--------|-------------|----------|-------|
-| NuGet dependency updates | `.github/dependabot.yml` | `templates/dependabot-nuget.yml` | `rules/dependabot-nuget.md` |
+| NuGet dependency updates (.NET application) | `.github/dependabot.yml` | `templates/dependabot-dotnet.yml` | `rules/dependabot-dotnet.md` |
+| NuGet dependency updates (NuGet library) | `.github/dependabot.yml` | `templates/dependabot-nuget.yml` | `rules/dependabot-nuget.md` |
 
 Additional ecosystems (for example `github-actions`, `npm`, `cargo`, `pip`) are added as one `updates:` entry each using the same fidelity process; derive the ecosystem string and manifest directory from repository evidence and validate with the rules before output.
 
@@ -64,7 +65,7 @@ Read all applicable files completely — no partial reads:
 - `skills/dependabot-config/SKILL.md`
 
 ### Step 2: Evidence Collection
-Resolve every placeholder and conditional key from repository evidence: default branch, principal CI workflow name, manifest directories and package IDs, schedule policy, dependency groups, and existing commit-message convention. Preserve unrelated working-tree changes.
+Resolve every placeholder and conditional key from repository evidence: default branch, principal CI workflow name, manifest directories and package IDs, schedule policy, dependency groups, and existing commit-message convention. When no schedule policy is evidenced, default `[[SCHEDULE_INTERVAL]]` to `weekly`. Preserve unrelated working-tree changes.
 
 ### Step 3: Template Processing (strict)
 Process the template top to bottom:

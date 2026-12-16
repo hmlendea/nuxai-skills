@@ -1,0 +1,24 @@
+# Automated dependency updates via GitHub Dependabot.
+# Dependabot opens pull requests to keep NuGet package references current.
+# Consequential checks run through the existing [[CI_WORKFLOW_NAME]] workflow on every PR.
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directory: "[[MANIFEST_DIRECTORY]]"
+    schedule:
+      interval: "[[SCHEDULE_INTERVAL]]"
+    open-pull-requests-limit: [[OPEN_PULL_REQUESTS_LIMIT]]
+    # Regular applications control their own dependency resolution, so
+    # pull requests can always increase references to the latest version.
+    versioning-strategy: "increase"
+    # Only include this block when dependency groups are evidenced. Otherwise, remove it.
+    groups:
+      [[GROUP_NAME]]:
+        patterns:
+          - "[[GROUPED_PACKAGE]]"
+    commit-message:
+      prefix: "[[COMMIT_PREFIX]]"
+      prefix-development: "[[COMMIT_PREFIX_DEVELOPMENT]]"
+      # Only include this key when the dependency scope must appear in the subject.
+      # Otherwise, remove it: `include: "scope"` renders as `deps(deps): subject`.
+      include: "scope"
