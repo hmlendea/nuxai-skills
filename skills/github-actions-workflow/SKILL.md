@@ -89,6 +89,8 @@ Read all applicable files completely — no partial reads:
 ### Step 2: Evidence Collection
 Resolve every placeholder and conditional step from repository evidence: default branch, repository .NET version, MonoGame usage, primary project path and release asset glob, NuGet package ID, Nexus Mods file ID, Steam identifiers, and existing workflows. Preserve unrelated working-tree changes.
 
+For a Windows CI failure where a formatting test rejects CRLF in tracked source, inspect the test's line-ending contract. Make formatting assertions platform-independent by accepting consistent LF or CRLF and normalising line endings before checking whitespace. Do not add a workflow checkout workaround or recommend `.gitattributes` for a test-only newline mismatch unless the user explicitly requests a repository-wide line-ending policy.
+
 **`security.yml` visibility gate (blocking):** before creating or revising `security.yml` (any of the .NET, Android, Python, Electron, or Rust variants), confirm the repository is public with `gh api repos/<owner>/<repo> --jq .visibility`. GitHub Code Scanning requires a public repository (or GitHub Enterprise Cloud with GitHub Advanced Security). If visibility is `private` or `internal`, or cannot be confirmed, **REFUSE** the request, explain that CodeQL requires the repository to be public, and create nothing — no partial workflow and no weakened permissions.
 
 ### Step 3: Template Processing (strict)

@@ -23,6 +23,7 @@ Strict fidelity applies to every `dotnet.yml` creation or revision and overrides
 ### Failure Behaviour
 
 - If the primary project path cannot be determined from evidence, cease generation and ask one concise clarification question. Never produce a partial workflow.
+- When Windows checkout converts LF files to CRLF, fix formatting tests to accept consistent LF or CRLF and normalise line endings before checking whitespace. Do not add a workflow checkout workaround or `.gitattributes` for a test-only newline mismatch unless the user explicitly requests a repository-wide line-ending policy.
 
 ### Mandatory Validation Before Final Output
 
